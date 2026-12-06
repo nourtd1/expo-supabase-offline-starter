@@ -1,22 +1,35 @@
 {
   "name": "expo-supabase-offline-starter",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "main": "index.ts",
   "dependencies": {
+    "@react-native-community/netinfo": "12.0.1",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.1",
+    "expo-crypto": "~58.0.9",
+    "expo-sqlite": "~58.0.18",
     "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
     "react-native": "0.88.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run test:sql",
+    "test:sql": "node scripts/test-migration.mjs supabase/migrations/0001_notes.sql"
   },
-  "private": true
+  "private": true,
+  "description": "Offline-first Expo starter: SQLite on device, synced to Supabase with Row Level Security.",
+  "license": "MIT"
 }
